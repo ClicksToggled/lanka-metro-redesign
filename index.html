@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanka Metro Transit — Metro Bus across Colombo, Kandy and Galle</title>
+<meta name="description" content="Air-conditioned, low-floor Metro Buses every 5–10 minutes at peak. Track your bus live, pay with a debit card or a QR ticket from LMT GO.">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta name="theme-color" content="#B3141C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, civic, exact: a public operator talking to riders
+   IDEA   the page is the city map; the phone is LMT GO looking at the street under it
+   PICTURE paper street plan with live buses seen only through the phone
+   COLOUR  warm paper, ink, Metro red from the livery, navy from the card
+   LAYOUT  one section per screen; hero full bleed, then planner, bus, pay, corridors, promise, help */
+:root{
+  --page:#F3F1EC;--panel:#F7F5F0;--card:#fff;--ink:#15171C;--grey:#62666E;--line:rgba(21,23,28,.09);
+  --accent:#B3141C;--accentSoft:#FBE3E1;--navy:#18213A;--teal:#0E7C7B;
+  --mapBlock:#ECE8E1;--mapRoad:#fff;--mapPark:#D3E3C4;--mapWater:#BFD8E4;
+  --paperBlock:#ECE6DC;--paperWater:#D9E4EA;--paperPark:#DFE5D0;
+  --max:1280px;--ease:cubic-bezier(.22,1,.36,1);--nav:76px;
+  --phone:min(258px,calc(100vw - 96px));
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+/* smooth, gliding scroll (Lenis): its required base styles */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){html:not(.lenis){scroll-behavior:smooth}}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.disp{font-family:'Inter Tight',Inter,ui-sans-serif,sans-serif;font-weight:600;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(2.1rem,1rem + 3.1vw,4rem);line-height:1.04;text-wrap:balance;max-width:18ch}
+h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--ink) 55%,transparent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lede{font-size:clamp(16px,.9rem + .25vw,18px);color:color-mix(in srgb,var(--ink) 68%,transparent);max-width:34rem}
+.muted{color:var(--grey)}
+.note{font-size:13px;color:var(--grey)}
+
+/* ---------- buttons ---------- */
+.cta{position:relative;isolation:isolate;display:inline-flex;height:56px;align-items:center;gap:14px;overflow:hidden;border-radius:14px;padding:0 7px 0 22px;background:linear-gradient(180deg,#2a2d34,var(--ink));color:#fff;font-weight:600;font-size:15.5px;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 28px -14px rgba(20,22,27,.55);transition:color .45s var(--ease),transform .15s var(--ease),box-shadow .3s var(--ease);border:0;cursor:pointer;font-family:inherit}
+.cta-fill{position:absolute;inset:0;z-index:-1;background:var(--accent);clip-path:inset(7px 7px 7px calc(100% - 49px) round 10px);transition:clip-path .55s var(--ease)}
+.cta:hover .cta-fill{clip-path:inset(0 0 0 0 round 14px)}
+.cta:active{transform:scale(.97)}
+.cta-labels{display:grid;overflow:hidden}
+.cta-label{grid-area:1/1;transition:transform .45s var(--ease)}
+.cta-label.h{transform:translateY(110%)}
+.cta:hover .cta-label.r{transform:translateY(-110%)}.cta:hover .cta-label.h{transform:none}
+.cta-tile{display:grid;place-items:center;width:42px;height:42px;color:#fff}
+.cta-tile svg{width:18px;height:18px;transition:transform .45s var(--ease)}
+.cta:hover .cta-tile svg{transform:translate(2px,-2px) rotate(45deg)}
+.cta.sm{height:44px;gap:10px;border-radius:12px;padding:0 5px 0 16px;font-size:14.5px}
+.cta.sm .cta-fill{clip-path:inset(5px 5px 5px calc(100% - 39px) round 8px)}
+.cta.sm:hover .cta-fill{clip-path:inset(0 round 12px)}
+.cta.sm .cta-tile{width:34px;height:34px}
+.ghost{display:inline-flex;height:56px;align-items:center;gap:9px;border-radius:14px;padding:0 20px 0 18px;background:color-mix(in srgb,var(--card) 72%,transparent);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);backdrop-filter:blur(8px);transition:box-shadow .25s var(--ease),background-color .25s,transform .15s var(--ease)}
+.ghost:hover{background:var(--card);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 32%,transparent),0 12px 24px -16px rgba(60,45,20,.5)}
+.ghost:active{transform:scale(.97)}
+.ghost svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.ghost:hover svg{transform:translateX(2px)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0;margin-bottom:calc(-1*var(--nav))}
+.nav-bar{max-width:calc(var(--max) + 40px);margin-inline:auto;display:flex;align-items:center;gap:20px;height:62px;padding-inline:14px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);background:color-mix(in srgb,var(--panel) 74%,transparent);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 30px -20px rgba(60,45,20,.45);transition:background-color .3s,box-shadow .3s}
+.nav[data-scrolled=true] .nav-bar{background:color-mix(in srgb,var(--panel) 92%,transparent)}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{height:30px;width:auto}
+.links{display:none;list-style:none;margin:0 auto;padding:0;gap:2px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;text-decoration:none;font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--ink) 64%,transparent);transition:background-color .2s,color .2s}
+.links a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.lang{display:none;gap:2px;font-size:13px}
+.lang button{min-width:36px;height:44px;border:0;background:none;border-radius:9px;font:inherit;font-weight:600;color:var(--grey);cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.menu-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--ink)}
+.nav .cta{display:none}
+.menu{display:none;position:absolute;inset-inline:12px;top:calc(100% + 8px);background:var(--card);border-radius:18px;padding:8px;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(60,45,20,.45)}
+.menu.open{display:block}
+.menu a{display:flex;min-height:50px;align-items:center;padding:0 14px;border-radius:12px;text-decoration:none;font-size:17px;font-weight:500}
+.menu a:hover{background:var(--panel)}
+@media(min-width:640px){.nav .cta{display:inline-flex}.lang{display:flex}}
+@media(min-width:1100px){.links{display:flex}.menu-btn{display:none}.nav{padding-inline:20px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--panel);border-radius:0 0 28px 28px;min-height:calc(var(--copy-bottom,600px) + 40px + var(--phone)*2.07 + 36px)}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:absolute;inset:0}
+.layout{position:relative;pointer-events:none;padding-top:calc(var(--nav) + 30px)}
+.copy{pointer-events:auto;position:relative;z-index:10;display:flex;flex-direction:column;align-items:flex-start;container-type:inline-size;max-width:560px;text-shadow:0 0 18px var(--panel)}
+@media(min-width:768px){
+  .hero{height:100dvh;min-height:720px}
+  .layout{display:flex;align-items:center;height:100%;padding-top:calc(var(--nav)*.6)}
+  .copy{max-width:calc(100% - var(--phone) - 40px)}
+  :root{--phone:clamp(236px,calc((100dvh - var(--nav) - 140px)*.47),268px)}
+}
+@media(min-width:1024px){.hero{min-height:680px;border-radius:0 0 40px 40px}.copy{max-width:min(580px,100% - var(--phone) - 64px)}:root{--phone:clamp(236px,calc((100dvh - var(--nav) - 110px)*.47),300px)}}
+.ticker{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:12px;font-size:13px;background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(60,45,20,.5);backdrop-filter:blur(10px)}
+.tag{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:#ff4a4a}
+.dot::after{content:'';position:absolute;inset:0;border-radius:inherit;background:inherit;animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{to{transform:scale(2.8);opacity:0}}
+.roll{position:relative;display:inline-grid;overflow:hidden;vertical-align:top;line-height:inherit;font-weight:600;color:var(--ink)}
+.roll>span{grid-area:1/1}
+.roll .ghosts{visibility:hidden}
+.roll .cur{transition:transform .45s var(--ease),opacity .45s}
+.title{margin-top:20px;font-size:min(clamp(2.5rem,1.2rem + 7vw,4.6rem),calc(100cqi / 10.2));line-height:1.02;letter-spacing:-.05em}
+@media(min-width:1024px){.title{font-size:min(clamp(3.4rem,1.6rem + 3.8vw,6.2rem),11dvh,calc(100cqi / 10.2))}}
+.title .l{display:block;overflow:hidden;padding:.03em 0 .22em;margin-bottom:-.16em}
+.title .l>span{display:block}
+.title .acc{color:var(--accent);white-space:nowrap;min-height:1em}
+.phrase{display:inline-flex;gap:0 .26em}
+.phrase i{font-style:normal;display:inline-block;animation:wordIn .55s var(--ease) both}
+.phrase.out i{animation:wordOut .3s cubic-bezier(.4,0,1,1) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}}
+@keyframes wordOut{to{opacity:0;transform:translateY(-.3em);filter:blur(10px)}}
+.hero .lede{margin-top:20px}
+.btns{margin-top:30px;display:grid;width:100%;gap:10px}
+@media(min-width:640px){.btns{display:flex;width:auto;flex-wrap:wrap;gap:12px}}
+@media(max-width:639px){.copy .cta{justify-content:space-between}.copy .ghost{justify-content:center}}
+.stores{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;color:color-mix(in srgb,var(--ink) 58%,transparent)}
+.stores a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:500;color:var(--ink);text-decoration:none}
+.stores a:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.stores svg{width:15px;height:15px}
+.facts ul{display:flex;width:max-content;margin:0;list-style:none;will-change:transform}
+.facts{margin-top:18px;max-width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+/* "Route line" version: the places as stops on a line, a bus driving past them; the stop under the bus lights up */
+.facts.route{position:relative;padding:2px 0 4px}
+.facts.route ul{gap:0;padding:0}
+.facts.route li{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 26px}
+.facts.route li::after{content:'';position:absolute;left:0;right:0;bottom:5px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.facts.route .nm{font:600 clamp(17px,.9rem + .45vw,21px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.025em;white-space:nowrap;color:color-mix(in srgb,var(--ink) 62%,transparent);transition:color .35s var(--ease),transform .35s var(--ease)}
+.facts.route .nd{position:relative;z-index:1;width:13px;height:13px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ink) 38%,transparent);transition:background-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.facts.route li.city .nm{color:var(--ink)}
+.facts.route li.city .nd{width:17px;height:17px;margin:-2px 0;box-shadow:inset 0 0 0 4px var(--ink),0 0 0 3px var(--panel)} /* an interchange: a fat ring */
+.facts.route li.here .nm{color:var(--accent);transform:translateY(-2px)}
+.facts.route li.here .nd{background:var(--accent);box-shadow:inset 0 0 0 3px var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent);transform:scale(1.15)}
+.facts.route .bus{position:absolute;z-index:2;left:var(--busx,32%);bottom:0;width:46px;height:16px;margin-left:-23px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(20,22,27,.35))}
+.facts.route .bus svg{display:block;width:100%;height:100%;animation:bob 1.1s ease-in-out infinite}
+.facts.route .bus i{position:absolute;right:100%;top:50%;width:22px;height:2px;margin:-1px 3px 0 0;border-radius:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 40%,transparent));opacity:.7}
+.facts.route .bus i+i{width:14px;margin-top:4px}
+@keyframes bob{50%{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.facts.route .bus svg{animation:none}}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.logo .concept{text-decoration:none;padding:3px 7px;border-radius:999px;font:600 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 70%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+/* the browser scrollbar is hidden; the page still scrolls with the wheel, keys, touch and the smooth scroll */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+/* entrance */
+[data-rise]{opacity:.01;transform:translateY(16px)}
+.title .l>span{transform:translateY(105%)}
+.go [data-rise]{animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--start) + var(--d,0s))}
+.go .title .l>span{animation:mask .9s var(--ease) forwards;animation-delay:calc(var(--start) + var(--d,0s))}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes mask{to{transform:none}}
+
+/* city plan */
+@property --reveal{syntax:'<percentage>';inherits:false;initial-value:0%}
+.reveal{position:absolute;inset:0;pointer-events:none;--o:50% 74%;-webkit-mask-image:radial-gradient(circle at var(--o),#000 calc(var(--reveal) - 16%),transparent var(--reveal));mask-image:radial-gradient(circle at var(--o),#000 calc(var(--reveal) - 16%),transparent var(--reveal))}
+.go .reveal{animation:rev 1.8s var(--ease) forwards;animation-delay:var(--start)}
+@keyframes rev{to{--reveal:170%}}
+.plan{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,transparent 20%,#000 46%);mask-image:linear-gradient(to bottom,transparent 20%,#000 46%)}
+@media(min-width:768px){.reveal{--o:78% 50%}.plan{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.12) 18%,rgba(0,0,0,.35) 34%,#000 56%);mask-image:linear-gradient(100deg,rgba(0,0,0,.12) 18%,rgba(0,0,0,.35) 34%,#000 56%)}}
+.plan svg{position:absolute;inset:0}
+.pb{fill:var(--paperBlock)}.pp{fill:var(--paperPark)}.pw{fill:var(--paperWater)}
+.ab{fill:var(--mapBlock)}.ap{fill:var(--mapPark)}.aw{fill:var(--mapWater)}
+.st-a{stroke:var(--ink);stroke-opacity:.07}.st-r{stroke:var(--mapRoad)}.rn{fill:var(--ink);fill-opacity:.3;font-weight:600;letter-spacing:.18em}
+.district{position:absolute;transform:translate(-50%,-50%);font-family:'Inter Tight',sans-serif;font-weight:600;white-space:nowrap;letter-spacing:-.04em;font-size:clamp(24px,3.2vw,54px);color:color-mix(in srgb,var(--ink) 8%,transparent);transition:color .4s var(--ease)}
+.district.on{color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.district.hov{color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.flag{position:absolute;z-index:10;pointer-events:none;animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.85)}}
+.flag b{position:absolute;bottom:18px;left:0;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 28px -16px rgba(60,45,20,.5);font-size:12.5px;font-weight:600;white-space:nowrap}
+.flag b i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal}
+.flag b em{font-style:normal;font-weight:500;color:var(--grey)}
+.flag::before{content:'';position:absolute;bottom:0;left:-1px;width:2px;height:18px;background:var(--ink)}
+.flag::after{content:'';position:absolute;top:-5px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.cursor{position:absolute;top:0;left:0;z-index:10;pointer-events:none;opacity:0;transition:opacity .2s}
+.cursor .ring{position:absolute;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.cursor .lbl{position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.mover{position:absolute;top:0;left:0;will-change:transform}
+.mover svg{display:block;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px rgba(20,22,27,.3))}
+.pagebus{z-index:10;opacity:0;transition:opacity .3s}.pagebus.on{opacity:1}
+
+/* phone */
+.phone-spot{position:absolute;z-index:20;top:calc(var(--copy-bottom,600px) + 40px);left:calc(50% - var(--phone)/2)}
+@media(min-width:768px){.phone-spot{top:calc(50% + var(--nav)/2 - var(--phone)*1.03);left:auto;right:40px}}
+@media(min-width:1024px){.phone-spot{right:calc((100% - min(100% - 152px,var(--max)))/2 - 10px)}}
+.glow{position:absolute;inset:8% -55%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 20%,transparent),transparent);filter:blur(12px);pointer-events:none}
+.drop{position:relative;opacity:0}
+.go .drop{animation:drop 1s cubic-bezier(.34,1.3,.5,1) forwards .15s}
+.settled .drop{animation:none!important;opacity:1}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-5deg)}to{opacity:1;transform:none}}
+.phone{width:var(--phone);padding:calc(var(--phone)*.026);border-radius:calc(var(--phone)*.165);background:linear-gradient(150deg,#d6d2cc,#8d8a85 22%,#2f2f33 52%,#a9a49c);box-shadow:0 60px 90px -45px rgba(60,45,20,.5),0 22px 40px -26px rgba(60,45,20,.45)}
+.bezel{padding:calc(var(--phone)*.022);border-radius:calc(var(--phone)*.142);background:#0d0e10}
+.screen{position:relative;overflow:hidden;aspect-ratio:.46;border-radius:calc(var(--phone)*.12);background:var(--mapBlock);isolation:isolate;font-size:11px}
+.lensmap{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+.screen-top{position:absolute;inset:0 0 auto;height:150px;z-index:2;background:linear-gradient(to bottom,var(--card) 34%,color-mix(in srgb,var(--card) 70%,transparent) 70%,transparent);pointer-events:none}
+.status{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:11px 20px 0;font-weight:600}
+.island{position:absolute;top:8px;left:50%;width:72px;height:20px;margin-left:-36px;border-radius:99px;background:#000;z-index:3}
+.app-h{position:absolute;inset:38px 12px auto;z-index:3}
+.app-brand{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.app-brand b{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:-.02em}
+.app-brand b span{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--accent);color:#fff;font-size:8px;font-weight:800}
+.avatar{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--accent);background:var(--accentSoft);font-size:9px;font-weight:700}
+.search{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 20px -14px rgba(20,22,27,.5)}
+.search .row{display:flex;align-items:center;gap:8px}
+.search .row + .row{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.search svg{width:14px;height:14px;flex:none}
+.search small{display:block;font-size:9.5px;color:var(--grey);line-height:1.2}
+.search strong{display:block;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin{position:absolute;left:50%;z-index:1}
+.pin .sh{position:absolute;width:16px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,22,27,.35),transparent)}
+.pin .body{position:absolute;bottom:0;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.pin .chip{margin-bottom:6px;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap}
+.pin .head{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2.5px solid var(--ink)}
+.pin .head::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}
+.pin .stem{width:2px;height:10px;border-radius:2px;background:var(--ink)}
+.sheet{position:absolute;inset:auto 0 0;z-index:4;display:flex;flex-direction:column;min-height:36%;padding:8px 14px 12px;border-radius:22px 22px 0 0;background:var(--card);box-shadow:0 -12px 24px -18px rgba(20,22,27,.45)}
+.grab{display:block;width:32px;height:4px;margin:0 auto 8px;border-radius:9px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.sheet-in{display:flex;flex-direction:column;flex:1;animation:sheetIn .3s var(--ease)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(10px)}}
+.sh-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sh-head p{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-head span{flex:none;font-size:10.5px;color:var(--grey)}
+.lines{margin-top:8px;display:grid;gap:5px}
+.lines button{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:11px;border:1px solid var(--line);background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink);transition:border-color .2s,background-color .2s}
+.lines button[aria-checked=true]{border-color:var(--ink);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.lines button:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.code{flex:none;display:grid;place-items:center;min-width:26px;height:18px;padding:0 5px;border-radius:5px;color:#fff;font-size:10px;font-weight:700}
+.lines .nm{flex:1;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lines .nm small{display:block;font-weight:400;color:var(--grey);font-size:9.5px}
+.lines .eta{flex:none;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.payrow{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--grey)}
+.card-mini{flex:none;width:26px;height:17px;border-radius:4px;background:linear-gradient(135deg,var(--accent),#7d0d13)}
+.hold{position:relative;margin-top:auto;height:40px;width:100%;border:0;border-radius:11px;background:var(--ink);color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer;overflow:hidden;touch-action:none;user-select:none}
+.hold:disabled{cursor:not-allowed;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.hold .fill{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.hold span{position:relative}
+.ticket{display:flex;gap:10px;align-items:center;margin-top:2px}
+.ticket svg.qr{flex:none;width:64px;height:64px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:3px}
+.ticket b{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.1}
+.ticket small{display:block;color:var(--grey);font-size:10px;margin-top:3px}
+.bar{position:relative;display:flex;align-items:center;margin-top:12px}
+.bar i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.bar span{position:relative;flex:1;height:4px;margin:0 4px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar span em{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--accent)}
+.bar svg.f{width:12px;height:12px}
+.acts{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.acts span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;background:var(--panel);font-size:9.5px;font-weight:500}
+.acts svg{width:14px;height:14px}
+.done{align-items:center;text-align:center}
+.tick{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;animation:pop .5s var(--ease)}
+.sample{position:absolute;right:10px;bottom:-22px;font-size:11px;color:var(--grey);white-space:nowrap}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(70% 45% at 50% 42%,rgba(255,255,255,.18),transparent 70%),var(--accent);color:#fff}
+.splash .tile{display:grid;place-items:center;width:240px;height:96px;border-radius:24px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,0,0,.5);animation:pop .7s var(--ease)}
+.splash .tile img{width:190px}
+.splash p{margin-top:16px;font-size:15px;font-weight:500;opacity:.85;text-align:center}
+.road{position:relative;width:200px;margin:44px auto 0;border-top:2px dashed rgba(255,255,255,.5)}
+.road svg{position:absolute;top:0;left:0;transform:translate(-50%,-50%);animation:drive 1.5s cubic-bezier(.65,0,.35,1) .2s both}
+@keyframes drive{to{left:100%}}
+@media(max-width:767px){.splash{display:none}}
+
+/* ---------- sections ---------- */
+main>section{padding-block:clamp(72px,10vh,120px);min-height:100svh;display:flex;align-items:center}
+main>section>.wrap{width:100%}
+.split{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(32px,5vh,56px)}
+
+/* planner */
+.form{display:grid;gap:14px;padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(60,45,20,.4)}
+.field{display:grid;gap:6px}
+.field label{font-size:13.5px;font-weight:600}
+.field input,.field select{height:52px;padding:0 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--panel);font:16px Inter,sans-serif;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.row2{display:grid;gap:14px}@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.swap{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;background:none;border-radius:10px;font:600 14px Inter,sans-serif;color:var(--accent);cursor:pointer}
+.swap:hover{background:var(--accentSoft)}
+.err{font-size:13px;color:var(--accent);min-height:1.2em}
+.results{display:grid;gap:12px}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
+.res:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 18px 30px -22px rgba(60,45,20,.5)}
+.res .code{min-width:44px;height:30px;font-size:14px;border-radius:8px}
+.res b{display:block;font-size:16px}
+.res small{color:var(--grey);font-size:13.5px}
+.res .t{text-align:right;font-variant-numeric:tabular-nums}
+.res .t b{font-size:22px;font-family:'Inter Tight',sans-serif}
+.empty{padding:28px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--ink) 16%,transparent);color:var(--grey)}
+
+/* bus */
+.photo{position:relative;overflow:hidden;border-radius:24px;background:var(--mapBlock)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.photo:hover img{transform:scale(1.03)}
+.bus-grid{display:grid;gap:16px}
+@media(min-width:960px){.bus-grid{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto}.bus-grid .big{grid-row:span 2}}
+.bus-grid .big{aspect-ratio:4/3.4}
+.bus-grid .small{aspect-ratio:3/2}
+.feat{display:grid;gap:0;padding:6px 0}
+.feat li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.feat li:last-child{border:0}
+.feat svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
+.feat b{display:block;font-size:15.5px}
+.feat span{font-size:14.5px;color:var(--grey)}
+ul{list-style:none;margin:0;padding:0}
+
+/* pay (dark band) */
+.dark{background:var(--navy);color:#fff;border-radius:40px;margin-inline:clamp(8px,1.5vw,20px)}
+.dark .lede,.dark .muted{color:rgba(255,255,255,.7)}
+.pay-cards{display:grid;gap:18px}
+@media(min-width:720px){.pay-cards{grid-template-columns:1fr 1fr}}
+.paycard{padding:24px;border-radius:22px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.paycard p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.72)}
+.touch{aspect-ratio:1.586;max-width:300px;border-radius:16px;padding:18px;margin-bottom:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#d11c25,#7c0b12);box-shadow:0 30px 50px -28px rgba(0,0,0,.8);transition:transform .4s var(--ease)}
+.paycard:hover .touch{transform:translateY(-4px)}
+.touch .top{display:flex;justify-content:space-between;align-items:center}
+.touch .top img{height:24px;background:#fff;padding:3px 6px;border-radius:6px}
+.touch .nfc{width:26px;height:26px;opacity:.85}
+.touch b{font-family:'Inter Tight',sans-serif;font-size:22px;letter-spacing:-.02em}
+.qrcard{display:flex;align-items:center;gap:16px;max-width:300px;margin-bottom:22px;padding:14px;border-radius:16px;background:#fff;color:var(--ink);aspect-ratio:1.586;transition:transform .4s var(--ease)}
+.paycard:hover .qrcard{transform:translateY(-4px)}
+.qrcard svg{width:84px;height:84px;flex:none}
+.qrcard b{display:block;font-size:18px;letter-spacing:-.02em}
+.qrcard small{color:var(--grey);font-size:13px}
+.app-shot{display:grid;place-items:center;border-radius:28px;background:linear-gradient(160deg,#fff,#f1e9e7);padding:24px 24px 0;overflow:hidden;max-height:620px}
+.app-shot img{width:min(320px,80%);height:auto}
+.dark .stores{color:rgba(255,255,255,.7)}
+.dark .stores a{color:#fff}.dark .stores a:hover{background:rgba(255,255,255,.08)}
+.dark .cta{background:#fff;color:var(--ink)}.dark .cta-tile{color:#fff}.dark .cta:hover{color:#fff}
+
+/* corridors */
+.towns{display:grid;border-top:1px solid var(--line)}
+.town{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:clamp(18px,3vh,30px) 0;border-bottom:1px solid var(--line)}
+.town .disp{font-size:clamp(3rem,1.5rem + 7vw,8.5rem);line-height:.9;letter-spacing:-.06em;transition:color .4s var(--ease)}
+.town:hover .disp{color:var(--accent)}
+.town p{font-size:15px;color:var(--grey);text-align:right;max-width:22ch}
+@media(max-width:600px){.town{grid-template-columns:1fr}.town p{text-align:left}}
+
+/* promise */
+.pillars{display:grid;gap:1px;background:var(--line);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+@media(min-width:640px){.pillars{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.pillars{grid-template-columns:repeat(3,1fr)}}
+.pillar{padding:clamp(22px,2.5vw,32px);background:var(--card);display:grid;gap:10px;align-content:start}
+.pillar svg{width:28px;height:28px;color:var(--accent)}
+.pillar b{font-family:'Inter Tight',sans-serif;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);letter-spacing:-.03em;line-height:1.05}
+.pillar span{font-size:15px;color:var(--grey)}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:14px 0;cursor:pointer;list-style:none;font-size:clamp(17px,1rem + .4vw,20px);font-weight:600;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:22px;height:22px;transition:transform .3s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;max-width:62ch;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.wa{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* work band */
+.work{display:grid;gap:16px}
+@media(min-width:800px){.work{grid-template-columns:1fr 1fr}}
+.work a{display:grid;gap:12px;padding:clamp(24px,3vw,40px);border-radius:24px;background:var(--card);text-decoration:none;box-shadow:0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
+.work a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 24px 40px -28px rgba(60,45,20,.5)}
+.work a .more{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;color:var(--accent)}
+.work a .more::after{content:'';display:block;width:0;height:2px;background:currentColor;transition:width .3s var(--ease)}
+.work a:hover .more::after{width:24px}
+
+/* card deal */
+.deal{position:relative;display:block;padding:0;min-height:0;height:360svh}
+.deal-pane{position:sticky;top:0;height:100svh;overflow:hidden;--tint:#C8161D;--tint-ink:#fff;--shade:#0b0f1f;--radius:22px;--p:0;--form:0;--pan:0}
+.deal-bg{position:absolute;inset:0;background:#0f1528}
+.deal-bloom{position:absolute;left:-20%;right:-20%;bottom:0;height:110svh;opacity:calc(.08 + var(--form) * .92);translate:0 calc((1 - var(--form)) * 18svh);background:radial-gradient(55% 62% at 50% 100%,#ffe3df 0%,#ff8a80 16%,#e8353d 32%,#B3141C 46%,#6e0c16 64%,#2a0f1f 82%,transparent 96%)}
+.deal-foot{position:absolute;left:0;right:0;bottom:0;height:24svh;background:linear-gradient(180deg,rgba(243,241,236,0) 0%,rgba(243,241,236,.1) 25%,rgba(243,241,236,.4) 55%,rgba(243,241,236,.85) 82%,var(--page) 100%);opacity:clamp(0,(var(--form) - .6) * 2.5,1)}
+.deal-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 20px 6svh;text-align:center;pointer-events:none}
+.deal-title h2{max-width:15ch;color:#fff;font-size:clamp(2.4rem,1rem + 4.4vw,4.6rem);line-height:1.02;opacity:clamp(0,1 - (var(--p) - .01) * 11,1);translate:0 calc(clamp(0,var(--p) - .01,.1) * -60svh);filter:blur(calc(clamp(0,var(--p) - .01,.1) * 60px))}
+.deal-title h2 span{display:block}.deal-title .dim{color:rgba(255,255,255,.55)}
+.deal-light{position:absolute;inset:0;pointer-events:none;opacity:var(--form);background:radial-gradient(circle 34vmax at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--tint) 90%,white) 0%,color-mix(in srgb,var(--tint) 45%,transparent) 38%,transparent 70%)}
+.deal-stage{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.dcard{position:absolute;top:0;left:0;will-change:transform;transform-style:preserve-3d;visibility:hidden;--r:0;--l:0;--sh:0;--edge-r:0;--edge-l:0;--fill:0}
+.dstrips,.dwrap{position:absolute;inset:0;transform-style:preserve-3d}
+.dflat{position:absolute;inset:0;overflow:hidden;border-radius:var(--radius);visibility:hidden}
+.dstrip{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.dslice{position:absolute;top:0;height:100%;overflow:hidden;border-radius:var(--radius)}
+.dface{position:absolute;inset:0}
+.dfill{--deal-bg:var(--tint);--deal-ink:var(--tint-ink);--deal-mute:color-mix(in srgb,var(--tint-ink) 72%,transparent);--deal-accent:var(--tint-ink);-webkit-mask-image:radial-gradient(circle at 100% 0%,#000 calc(var(--fill) * 150% - 40%),transparent calc(var(--fill) * 150%));mask-image:radial-gradient(circle at 100% 0%,#000 calc(var(--fill) * 150% - 40%),transparent calc(var(--fill) * 150%))}
+.dsh,.dedge{position:absolute;inset:0;pointer-events:none}
+.dsh{background:var(--shade);opacity:var(--sh)}
+.dedge.r{background:linear-gradient(270deg,var(--shade),transparent 45%);opacity:var(--edge-r)}
+.dedge.l{background:linear-gradient(90deg,var(--shade),transparent 45%);opacity:var(--edge-l)}
+.dc{width:100%;height:100%;background:var(--deal-bg,#fff);color:var(--deal-ink,#15171C);container-type:size}
+.dc-in{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:6cqw}
+.dc svg{width:8cqw;height:8cqw;color:var(--deal-accent,#B3141C)}
+.dc b{display:block;font:600 7cqw/1 'Inter Tight',sans-serif;letter-spacing:-.035em}
+.dc span{display:block;margin-top:2.6cqw;max-width:86%;font-size:3.9cqw;line-height:1.35;color:var(--deal-mute,#62666E)}
+/* photo backdrops: the real bus behind a section, faded into the page so it never sits under the text */
+.has-bd{position:relative;isolation:isolate;overflow:hidden}
+.backdrop{position:absolute;top:0;bottom:0;left:36%;right:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--page);transform:translateZ(0);backface-visibility:hidden}
+.backdrop img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s var(--ease),transform 2.2s var(--ease);will-change:opacity,transform}
+.backdrop.in img{opacity:1;transform:none;will-change:auto}
+.backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--page) 0%,color-mix(in srgb,var(--page) 78%,transparent) 20%,color-mix(in srgb,var(--page) 22%,transparent) 48%,transparent 72%),linear-gradient(180deg,var(--page) 0%,transparent 22%,transparent 78%,var(--page) 100%)}
+#planner .backdrop::after{background:linear-gradient(90deg,var(--page) 0%,color-mix(in srgb,var(--page) 80%,transparent) 22%,color-mix(in srgb,var(--page) 35%,transparent) 55%,color-mix(in srgb,var(--page) 15%,transparent) 100%),linear-gradient(180deg,var(--page) 0%,transparent 22%,transparent 78%,var(--page) 100%)}
+#planner .empty{background:color-mix(in srgb,var(--page) 90%,transparent);border-color:color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink)}
+#planner .note{display:inline-block;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--page) 92%,transparent)}
+@media(max-width:959px){
+  .has-bd{padding-top:min(66vw,440px)}
+  .backdrop{left:0;bottom:auto;height:min(78vw,520px)}
+  .backdrop::after,#planner .backdrop::after{background:linear-gradient(180deg,var(--page) 0%,transparent 16%,transparent 48%,var(--page) 100%)}
+}
+/* debit card and Play Store QR */
+.debit{aspect-ratio:1.586;max-width:300px;border-radius:16px;padding:18px;margin-bottom:22px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 90% at 100% 0%,#3a4566,transparent 60%),linear-gradient(135deg,#232c47,#0c1120);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 50px -28px rgba(0,0,0,.8);transition:transform .4s var(--ease)}
+.paycard:hover .debit{transform:translateY(-4px)}
+.debit .top{display:flex;justify-content:space-between;align-items:center}
+.debit .chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#e9d7a4,#b99a55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.debit .nfc{width:26px;height:26px;opacity:.85}
+.debit b{font-family:'Inter Tight',sans-serif;font-size:22px;letter-spacing:-.02em}
+a.qrcard{text-decoration:none}
+.qrcard{justify-content:center;gap:0;padding:12px}.qrcard svg.playqr{display:block;height:100%;width:auto;max-width:100%;aspect-ratio:1/1;flex:none}.qrcard b{font-size:15px;white-space:nowrap}.qrcard small{font-size:12px;white-space:nowrap}
+.qrcard img{width:34px;height:34px;border-radius:9px;margin-bottom:8px}
+.app-brand b img{width:20px;height:20px;border-radius:6px}
+.card-mini{background:linear-gradient(135deg,#2b3552,#0c1120)}
+footer{background:var(--ink);color:#fff;padding:clamp(56px,8vh,90px) 0 32px;margin-top:40px}
+.f-grid{display:grid;gap:36px}
+@media(min-width:800px){.f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer h3{font-size:14px;font-family:Inter,sans-serif;letter-spacing:0;color:rgba(255,255,255,.55);font-weight:500;margin-bottom:10px}
+footer a{display:flex;align-items:center;min-height:40px;text-decoration:none;color:rgba(255,255,255,.88)}
+footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.f-logo{display:inline-block;background:#fff;padding:8px 12px;border-radius:12px}
+.f-logo img{height:34px;width:auto}
+.f-base{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.55)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- deal: kind service · palette Metro red #B3141C + navy #18213A on warm paper · Inter Tight + Inter · hero: city plan with phone lens (client brief) · moment: corridor names set large -->
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div>
+    <div class="tile"><img src="img/lanka-metro-logo.png" alt=""></div>
+    <p>Accessible · Efficient · Sustainable</p>
+    <div class="road"><svg width="44" height="15" viewBox="0 0 60 20"><use href="#bus-icon"/></svg></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bus-icon" viewBox="0 0 60 20"><rect x="1" y="1" width="58" height="18" rx="4" fill="#C8161D" stroke="#14161B" stroke-opacity=".3"/><rect x="51" y="3" width="6" height="14" rx="2" fill="#1b1d22"/><rect x="8" y="5" width="14" height="10" rx="2" fill="#f4f4f4" opacity=".9"/><rect x="27" y="5" width="14" height="10" rx="2" fill="#f4f4f4" opacity=".9"/><rect x="2.5" y="4" width="2.5" height="12" rx="1" fill="#fff" opacity=".7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="flagi" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="pinI" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <nav class="nav-bar" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Lanka Metro Transit redesign concept, home"><img src="img/lanka-metro-logo.png" alt="Lanka Metro Transit" width="96" height="30"><span class="concept">Concept</span></a>
+    <ul class="links">
+      <li><a href="#planner">Plan a trip</a></li>
+      <li><a href="#bus">The bus</a></li>
+      <li><a href="#pay">Fares &amp; cards</a></li>
+      <li><a href="#corridors">Corridors</a></li>
+      <li><a href="#help">Help</a></li>
+    </ul>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button aria-pressed="true" lang="en">EN</button><button aria-pressed="false" lang="si">සිං</button><button aria-pressed="false" lang="ta">தமி</button>
+      </div>
+      <a class="cta sm" href="#pay"><span class="cta-fill" aria-hidden="true"></span><span class="cta-labels"><span class="cta-label r">Get LMT GO</span><span class="cta-label h" aria-hidden="true">Free on iOS &amp; Android</span></span><span class="cta-tile" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </nav>
+  <div class="menu" id="menu">
+    <a href="#planner">Plan a trip</a><a href="#bus">The bus</a><a href="#pay">Fares &amp; cards</a><a href="#corridors">Corridors</a><a href="#help">Help</a><a href="#work">Careers &amp; tenders</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1" data-enter style="padding:0;display:block">
+  <div class="stage" id="stage"></div>
+  <div class="layout">
+    <div class="wrap">
+      <div class="copy" id="copy">
+        <p class="ticker" data-rise>
+          <span class="tag"><span class="dot" aria-hidden="true"></span>LIVE</span>
+          <span class="muted">Metro Bus corridors in <span class="roll" id="roll"><span class="ghosts" aria-hidden="true">Colombo</span><span class="cur">Colombo</span></span></span>
+        </p>
+        <h1 class="title" id="h1">
+          <span class="l"><span style="--d:.08s">Sri Lanka’s Metro Bus,</span></span>
+          <span class="sr">every 5–10 minutes at peak.</span>
+          <span class="l acc" aria-hidden="true"><span style="--d:.2s"><span class="phrase" id="phrase"><i>every</i><i>5–10</i><i>min.</i></span></span></span>
+        </h1>
+        <p class="lede" data-rise style="--d:.3s">Air-conditioned, low-floor buses on city routes across Sri Lanka, from Colombo to Kandy and Galle. See the next bus at your stop live, tap the map to pick where you’re going, then hold to buy a QR ticket.</p>
+        <div class="btns" data-rise style="--d:.42s">
+          <a class="cta" href="#planner"><span class="cta-fill" aria-hidden="true"></span><span class="cta-labels"><span class="cta-label r">Plan a journey</span><span class="cta-label h" aria-hidden="true">Find your route</span></span><span class="cta-tile" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+        </div>
+        <p class="stores" data-rise style="--d:.48s">LMT GO on
+          <a href="https://apps.apple.com/lk/app/lmt-go/id6761980523"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.6-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27Z"/></svg>App Store</a>·
+          <a href="https://play.google.com/store/apps/details?id=com.lankametrotransit.lmtgo&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.6 13.6 12l-9.4 9.4a1.6 1.6 0 0 1-.7-1.35V3.95c0-.56.27-1.06.7-1.35Z" fill="#00d7fe"/><path d="m16.8 8.8-3.2 3.2-9.4-9.4c.5-.33 1.17-.38 1.73-.06L16.8 8.8Z" fill="#00f076"/><path d="m16.8 15.2-11.07 6.26c-.56.32-1.23.27-1.73-.06l9.6-9.4 3.2 3.2Z" fill="#ff3a44"/><path d="m20.5 10.6-3.7-1.8-3.2 3.2 3.2 3.2 3.7-1.8c1.1-.62 1.1-2.18 0-2.8Z" fill="#ffd500"/></svg>Google Play</a>
+        </p>
+        <div class="facts route" id="strip" data-rise style="--d:.56s" role="region" aria-label="Places the Metro Bus serves"><ul class="strip-track"><li class="city"><span class="nm">Colombo</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Fort</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Pettah</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Slave Island</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Kollupitiya</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Bambalapitiya</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Borella</span><span class="nd" aria-hidden="true"></span></li><li><span class="nm">Rajagiriya</span><span class="nd" aria-hidden="true"></span></li><li class="city"><span class="nm">Kandy</span><span class="nd" aria-hidden="true"></span></li><li class="city"><span class="nm">Galle</span><span class="nd" aria-hidden="true"></span></li></ul><span class="bus" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 60 20"><use href="#bus-icon"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planner" class="has-bd" aria-labelledby="pl-h" style="--h:1">
+  <div class="backdrop" data-bd><img src="img/metro-bus-interior.webp?v=2" alt="Inside a Metro Bus: rows of seats, grab rails and the card readers by the door" loading="eager" decoding="async" fetchpriority="low" style="object-position:40% 55%"></div>
+  <div class="wrap split">
+    <div>
+      <div class="sec-head">
+        <h2 id="pl-h">Plan a journey on the Metro Bus</h2>
+        <p class="lede">Type a stop or a landmark. You’ll get the lines that serve it, the next departure and the stage fare, the same answers LMT GO gives you on the street.</p>
+      </div>
+      <form class="form" id="planForm" novalidate>
+        <div class="field"><label for="from">From</label><input id="from" list="stops" placeholder="Origin stop or landmark" autocomplete="off"></div>
+        <button type="button" class="swap" id="swap"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Swap stops</button>
+        <div class="field"><label for="to">To</label><input id="to" list="stops" placeholder="Destination stop or landmark" autocomplete="off"></div>
+        <div class="row2">
+          <div class="field"><label for="when">When</label><select id="when"><option>Leave now</option><option>Depart at…</option></select></div>
+          <div class="field"><label for="mode">Times</label><select id="mode"><option>Live and scheduled</option><option>Scheduled only</option></select></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="cta" type="submit" style="justify-content:space-between"><span class="cta-fill" aria-hidden="true"></span><span class="cta-labels"><span class="cta-label r">Show routes</span><span class="cta-label h" aria-hidden="true">Find the next bus</span></span><span class="cta-tile" aria-hidden="true"><svg><use href="#arrow"/></svg></span></button>
+        <datalist id="stops"></datalist>
+      </form>
+    </div>
+    <div>
+      <div class="results" id="results" aria-live="polite"><div class="empty">Pick two stops and your routes appear here: line, where to change, departure and fare.</div></div>
+      <p class="note" style="margin-top:14px">Sample lines and fares in this concept. The live LMT route feed plugs in here.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bus" class="has-bd" aria-labelledby="bus-h" style="--h:1">
+  <div class="backdrop" data-bd><img src="img/hero-metro-bus.webp" alt="Two red and white Lanka Metro low-floor buses parked side by side" loading="eager" decoding="async" fetchpriority="low" style="object-position:50% 60%"></div>
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div class="sec-head" style="margin:0">
+        <h2 id="bus-h">Cool, step-free and quiet inside</h2>
+        <p class="lede">Every Metro Bus is air-conditioned and low-floor, with a ramp that folds out at the kerb. The next stop is shown and announced in English, Sinhala and Tamil.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>Climate control, all fleet</b><span>No open windows, no road dust, the same cool cabin all day.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><path d="M11 8v6h5l2 5M11 11H7M10 14a4 4 0 1 0 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>Low floor, extendable ramp</b><span>Wheelchairs, prams and seniors board without a step. Priority seats near the door.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/></svg><div><b>Free Wi-Fi and USB charging</b><span>Keep your phone and your ticket alive for the whole trip.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v5m0 3v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>CCTV and SOS buttons</b><span>Recorded 24/7, with an alarm the driver sees at once.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pay" class="dark" aria-labelledby="pay-h" style="--h:1">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head">
+        <h2 id="pay-h">Pay by debit card or QR ticket</h2>
+        <p class="lede">Fares are stage fares: you pay for how far you ride. Tap your debit card at the door, or show a QR ticket from LMT GO.</p>
+      </div>
+      <div class="pay-cards">
+        <div class="paycard">
+          <div class="debit" aria-hidden="true"><div class="top"><span class="chip"></span><svg class="nfc" viewBox="0 0 24 24"><path d="M8 7a7 7 0 0 1 0 10M12 4a11 11 0 0 1 0 16M4 10a3 3 0 0 1 0 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><b>Debit</b></div>
+          <h3>Your debit card</h3><p>No special card to buy or top up. Tap the bank debit card you already carry when you board.</p>
+        </div>
+        <div class="paycard">
+          <a class="qrcard" href="https://play.google.com/store/apps/details?id=com.lankametrotransit.lmtgo&amp;hl=en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="playqr" role="img" aria-label="QR code: LMT GO on Google Play" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#15171c" d="M2 2.5h7m1 0h1m3 0h2m1 0h1m1 0h1m1 0h4m1 0h1m5 0h7m-37 1h1m5 0h1m1 0h7m2 0h3m1 0h1m2 0h1m5 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h3m6 0h1m1 0h1m1 0h1m4 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h4m-29 1h1m2 0h7m2 0h1m2 0h1m3 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h3m-37 1h2m6 0h3m2 0h2m1 0h3m3 0h2m2 0h2m3 0h5m-36 1h1m1 0h1m2 0h2m6 0h4m2 0h5m1 0h1m1 0h4m1 0h2m2 0h1m-37 1h1m1 0h4m1 0h4m1 0h2m2 0h2m1 0h2m1 0h3m1 0h1m2 0h4m1 0h3m-34 1h1m2 0h1m4 0h1m1 0h1m1 0h1m8 0h1m2 0h2m1 0h1m5 0h1m-37 1h1m4 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h3m3 0h2m-34 1h3m2 0h4m1 0h4m1 0h2m1 0h2m1 0h1m4 0h2m2 0h1m1 0h5m-36 1h2m2 0h1m2 0h5m7 0h1m1 0h1m4 0h1m1 0h3m1 0h4m-35 1h1m2 0h2m2 0h1m7 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h2m-34 1h1m1 0h1m2 0h2m1 0h2m1 0h2m2 0h1m3 0h2m2 0h3m1 0h1m1 0h1m1 0h1m-34 1h3m2 0h3m1 0h5m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m-37 1h3m1 0h1m4 0h1m3 0h1m1 0h2m1 0h3m1 0h5m1 0h1m1 0h1m2 0h1m2 0h1m-37 1h1m3 0h4m1 0h2m3 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h6m-32 1h1m1 0h2m2 0h1m1 0h1m3 0h2m1 0h3m1 0h1m1 0h1m2 0h2m4 0h1m1 0h1m-34 1h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h2m4 0h3m3 0h1m3 0h1m1 0h1m2 0h1m-37 1h1m3 0h1m4 0h2m1 0h3m1 0h1m1 0h1m8 0h1m1 0h1m1 0h4m-35 1h1m4 0h2m3 0h1m6 0h1m1 0h2m7 0h1m1 0h2m-32 1h1m1 0h1m1 0h2m1 0h1m2 0h1m7 0h3m1 0h2m1 0h1m1 0h2m2 0h2m-33 1h7m3 0h1m1 0h1m1 0h2m3 0h2m1 0h1m1 0h4m2 0h1m4 0h2m-37 1h1m1 0h2m4 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m4 0h4m1 0h4m-37 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h2m3 0h2m1 0h1m1 0h12m-28 1h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m3 0h1m1 0h1m-35 1h7m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m5 0h1m1 0h1m3 0h1m10 0h4m1 0h1m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h7m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m3 0h1m4 0h1m2 0h2m1 0h6m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m3 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h2m1 0h1m1 0h4m2 0h2m4 0h1m2 0h5m-37 1h7m1 0h1m7 0h1m2 0h2m1 0h3m3 0h1m2 0h1m1 0h1m2 0h1"/></svg></a>
+          <h3>QR tickets in LMT GO</h3><p>Scan the code with your phone camera to get LMT GO, then buy a ticket and show its QR code at the door.</p>
+        </div>
+      </div>
+      <p class="stores" style="margin-top:28px">Get LMT GO on
+        <a href="https://apps.apple.com/lk/app/lmt-go/id6761980523">App Store</a>·<a href="https://play.google.com/store/apps/details?id=com.lankametrotransit.lmtgo&amp;hl=en">Google Play</a>
+      </p>
+    </div>
+    <div class="app-shot"><img src="img/lmt-go-app.webp" alt="LMT GO app home screen with an e-wallet QR, top up and passes" loading="lazy" width="386" height="800"></div>
+  </div>
+</section>
+
+<section id="corridors" aria-labelledby="co-h" style="--h:1">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="co-h">Corridors in three cities</h2>
+      <p class="lede">Buses leave every 5–10 minutes on the main urban corridors at peak, and Colombo’s network is growing.</p>
+    </div>
+    <div class="towns">
+      <div class="town"><span class="disp">Colombo</span><p>Expanded corridors, now serving more of the city</p></div>
+      <div class="town"><span class="disp">Kandy</span><p>Primary urban corridor, frequent service</p></div>
+      <div class="town"><span class="disp">Galle</span><p>Primary urban corridor, frequent service</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="promise" class="deal" aria-labelledby="pr-h">
+  <!-- The six commitments, dealt onto the grid as you scroll (card-deal, ported to vanilla JS) -->
+  <div class="deal-pane" id="dealPane">
+    <div class="deal-bg"></div>
+    <div class="deal-bloom"></div>
+    <div class="deal-foot"></div>
+    <div class="deal-title"><h2 id="pr-h"><span>Six commitments to every rider.</span><span class="dim">Scroll to see each one.</span></h2></div>
+    <div class="deal-light" aria-hidden="true"></div>
+    <div class="deal-stage" aria-hidden="true"></div>
+    <ul class="sr" id="dealList"></ul>
+  </div>
+  <template id="pillarsTpl">
+      <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><path d="M11 8v6h5l2 5M11 11H7M10 14a4 4 0 1 0 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>100% inclusive</b><span>Accessible mobility for wheelchair users, seniors and parents with prams.</span></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>On time</b><span>Reliable service with 5–10 minute departures at peak, less waiting and less congestion.</span></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>24/7 CCTV</b><span>Passenger safety through recording, SOS buttons and trained crews.</span></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14Zm0 0 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Euro 6 fleet</b><span>Lower emissions on every bus, for cleaner city air.</span></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8" fill="none" stroke="currentColor" stroke-width="2" transform="translate(0 -2)"/></svg><b>Urban connectivity</b><span>Linking homes, jobs and markets to grow the local economy.</span></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>Public accountability</b><span>Transparent tenders under National Procurement Guidelines.</span></div></template>
+</section>
+
+<section id="help" aria-labelledby="faq-h" style="--h:1">
+  <div class="wrap split" style="align-items:start">
+    <div class="sec-head">
+      <h2 id="faq-h">Questions riders ask us</h2>
+      <p class="lede">Can’t find your answer? Message us on WhatsApp and a person replies.</p>
+      <div class="wa">
+        <a class="cta" href="https://wa.me/94702886886?text=Hello%20Lanka%20Metro!"><span class="cta-fill" aria-hidden="true"></span><span class="cta-labels"><span class="cta-label r">Chat on WhatsApp</span><span class="cta-label h" aria-hidden="true">We reply in person</span></span><span class="cta-tile" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+      </div>
+    </div>
+    <div class="faq">
+      <details open><summary>How do I check when my bus arrives?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Open LMT GO or the live bus radar on this site. Each bus reports its GPS position, so the minutes you see count down as it moves. LMT GO also alerts you before your stop.</p></details>
+      <details><summary>What can I pay with on the Metro Bus?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Tap your debit card at the door, or scan a QR ticket bought in LMT GO. Fares are stage fares, so you pay for the distance you ride.</p></details>
+      <details><summary>Can wheelchair users and seniors ride?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. Every bus is low-floor with an extendable ramp, priority seats near the door, and next-stop displays in English, Sinhala and Tamil.</p></details>
+      <details><summary>Why aren’t Metro Bus routes on map apps yet?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>We’re still adding the network to public map apps. Until then, LMT GO and the live radar show every route and every bus.</p></details>
+      <details><summary>Who runs the Metro Bus?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Lanka Metro Transit (Pvt) Ltd runs the Metro Bus service and the LMT GO app.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="wk-h" style="--h:1;min-height:auto">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="wk-h">Work with Lanka Metro</h2></div>
+    <div class="work">
+      <a href="https://lankametro.lk/en/careers"><h3>Careers</h3><p class="muted">Drivers, crews, engineers and office staff. Send your CV and we’ll be in touch when a role opens.</p><span class="more">See open roles</span></a>
+      <a href="https://lankametro.lk/en/procurements"><h3>Tenders and bids</h3><p class="muted">Public invitations for infrastructure, supply and technical agreements, under National Procurement Guidelines.</p><span class="more">See current tenders</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><span class="f-logo"><img src="img/lanka-metro-logo.png" alt="Lanka Metro Transit" width="109" height="34"></span><p style="margin-top:16px;color:rgba(255,255,255,.65);max-width:30ch">Air-conditioned, low-floor city buses for Sri Lanka.</p></div>
+      <div><h3>Ride</h3><a href="#planner">Plan a trip</a><a href="https://lankametro.lk/en/smartmetro">Live bus radar</a><a href="#pay">Fares &amp; cards</a><a href="#help">Help</a></div>
+      <div><h3>Company</h3><a href="https://lankametro.lk/en/careers">Careers</a><a href="https://lankametro.lk/en/procurements">Tenders</a><a href="https://lankametro.lk/en/privacy">Privacy policy</a></div>
+      <div><h3>Contact</h3><a href="mailto:info@lankametro.lk">info@lankametro.lk</a><a href="https://wa.me/94702886886?text=Hello%20Lanka%20Metro!">WhatsApp</a><a href="https://www.facebook.com/people/Lanka-Metro-Transit-LMT/61574511642745/">Facebook</a></div>
+    </div>
+    <div class="f-base"><span>Unofficial redesign concept. Not affiliated with or endorsed by Lanka Metro Transit.</span><span>Logo, app and photographs belong to Lanka Metro Transit · lankametro.lk</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SMALL=matchMedia('(max-width: 767px)').matches;
+const $=s=>document.querySelector(s);
+/* ---------- smooth scroll: the wheel glides to where you aimed instead of jumping (Lenis on GSAP's clock, so the bus
+   rail and every ScrollTrigger read the same smoothed position). Touch keeps the phone's own native scrolling. ---------- */
+if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+const lenis=!RM&&window.Lenis?new Lenis({lerp:.09,wheelMultiplier:1,smoothWheel:true,autoRaf:false}):null;
+if(lenis){
+  if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  else{const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+}
+const glideTo=(y,now)=>lenis?lenis.scrollTo(y,now?{immediate:true,force:true}:{duration:1.3,easing:t=>1-Math.pow(1-t,4),force:true}):scrollTo({top:y,behavior:now||RM?'auto':'smooth'});
+// in-page links (the menu, "Plan a journey", the footer) glide to their section too, stopping under the menu bar
+if(lenis)document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=a.getAttribute('href');const t=id.length>1&&document.getElementById(decodeURIComponent(id.slice(1)));if(!t)return;
+  e.preventDefault();glideTo(Math.max(0,t.getBoundingClientRect().top+scrollY-(id==='#top'?0:90)));history.pushState(null,'',id);
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const START=RM||SMALL?0:2.2;
+document.documentElement.style.setProperty('--start',START+'s');
+
+/* ---------- config ---------- */
+const CITY={angle:-12,avenueEvery:4,centerY:.55,
+  roads:['Galle Rd','Duplication Rd','Baseline Rd','Union Pl','Marine Dr','High Level Rd','Kandy Rd'],
+  districts:[{n:'Fort',x:.5,y:.22},{n:'Pettah',x:.82,y:.15},{n:'Slave Island',x:.62,y:.44},{n:'Kollupitiya',x:.55,y:.7},{n:'Borella',x:.93,y:.48},{n:'Bambalapitiya',x:.64,y:.92},{n:'Rajagiriya',x:.93,y:.84}],
+  parks:[{x:.58,y:.36},{x:.86,y:.66},{x:.44,y:.58},{x:.74,y:.12}]};
+const LENS={zoom:1.45,pinY:.43};
+// Sample lines for the concept: corner nodes relative to the stop under the phone
+const LINES=[
+  {id:'M1',name:'Fort – Bambalapitiya',color:'#B3141C',c:[[-12,0],[6,0],[6,4],[-12,4]]},
+  {id:'M2',name:'Pettah – Borella',color:'#18213A',c:[[0,-8],[4,-8],[4,8],[0,8]]},
+  {id:'M3',name:'Slave Island loop',color:'#0E7C7B',c:[[-8,-6],[9,-6],[9,-2],[-8,-2]]}];
+const FARE=(stages)=>Math.max(40,Math.round((30+stages*9)/10)*10); // sample stage fare, LKR
+const PER_BLOCK=.5; // minutes per block
+
+/* ---------- city ---------- */
+const stage=$('#stage'),hero=$('.hero'),copy=$('#copy');
+let city=null,lines=[],buses=[],P=null,st='idle',ride=0,dest=null,assigned=-1,target=-1,total=1,frame=0,hov=null;
+const box={w:0,h:0,l:0,t:0};
+const tone=(i,j)=>{const n=Math.sin(i*127.1+j*311.7)*43758.5453;return n-Math.floor(n)};
+const walk=(a,b)=>{const s=[],c={i:a.i,j:a.j};while(c.i!==b.i){c.i+=Math.sign(b.i-c.i);s.push({...c})}while(c.j!==b.j){c.j+=Math.sign(b.j-c.j);s.push({...c})}return s};
+function makeCity(W,H,s){
+  const a=CITY.angle*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a),cx=W/2,cy=H*CITY.centerY,reach=Math.ceil(Math.hypot(W,H)/s/2)+2;
+  const toW=(i,j)=>({x:cx+i*s*cos-j*s*sin,y:cy+i*s*sin+j*s*cos});
+  const near=(x,y)=>{const dx=x-cx,dy=y-cy;return{i:Math.round((dx*cos+dy*sin)/s),j:Math.round((-dx*sin+dy*cos)/s)}};
+  const dist=(x,y)=>CITY.districts.reduce((b,d)=>Math.hypot(d.x*W-x,d.y*H-y)<Math.hypot(b.x*W-x,b.y*H-y)?d:b).n;
+  return{W,H,s,cx,cy,reach,toW,near,dist};
+}
+function lake(c){const{W,H}=c;return`M ${W*.6} ${H*.3} C ${W*.66} ${H*.24}, ${W*.74} ${H*.28}, ${W*.72} ${H*.36} S ${W*.62} ${H*.42}, ${W*.6} ${H*.3} Z`}
+function planSVG(c,app){
+  const{W,H,s,cx,cy,reach}=c,g=s*(app?.1:.09),far=reach*s,T=`translate(${cx} ${cy}) rotate(${CITY.angle})`,a=CITY.angle*Math.PI/180;
+  const R=[];for(let k=-reach;k<=reach;k++)R.push(k);
+  let o=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  if(app)o+=`<rect width="${W}" height="${H}" class="ab"/>`;
+  o+=`<g transform="${T}">`;
+  if(!app)for(const i of R)for(const j of R){const sh=tone(i,j);if(sh<=.28)continue;const x=cx+(i+.5)*s*Math.cos(a)-(j+.5)*s*Math.sin(a),y=cy+(i+.5)*s*Math.sin(a)+(j+.5)*s*Math.cos(a);if(x<-s||x>W+s||y<-s||y>H+s)continue;o+=`<rect x="${i*s+g}" y="${j*s+g}" width="${s-2*g}" height="${s-2*g}" rx="2" class="pb" fill-opacity="${(.35+sh*.65).toFixed(2)}"/>`}
+  for(const p of CITY.parks){const n=c.near(p.x*W,p.y*H);o+=`<rect x="${n.i*s+g}" y="${n.j*s+g}" width="${2*s-2*g}" height="${s-2*g}" rx="${app?s*.12:3}" class="${app?'ap':'pp'}"/>`}
+  o+=`</g><path d="${lake(c)}" class="${app?'aw':'pw'}"/><g transform="${T}">`;
+  for(const k of R){const av=k%CITY.avenueEvery===0,w=app?(av?s*.32:s*.2):(av?s*.2:1),cl=app||av?'st-r':'st-a';o+=`<line x1="${k*s}" x2="${k*s}" y1="${-far}" y2="${far}" stroke-width="${w}" class="${cl}"/><line y1="${k*s}" y2="${k*s}" x1="${-far}" x2="${far}" stroke-width="${w}" class="${cl}"/>`}
+  if(!app){let n=0;for(const k of R){if(k%CITY.avenueEvery||Math.abs(k)>=reach-1)continue;const y1=(n%2?1.5:-2.5)*s,x2=(n%2?-1.5:2.5)*s;o+=`<text class="rn" x="${k*s}" y="${y1}" font-size="${s*.17}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${k*s} ${y1})">${CITY.roads[n%7].toUpperCase()}</text><text class="rn" x="${x2}" y="${k*s}" font-size="${s*.17}" text-anchor="middle" dominant-baseline="central">${CITY.roads[(n+3)%7].toUpperCase()}</text>`;n++}}
+  for(const L of lines){const pts=L.nodes.concat([L.nodes[0]]).map(n=>`${n.i*s},${n.j*s}`).join(' ');o+=`<polyline points="${pts}" fill="none" stroke="${L.color}" stroke-opacity="${app?.55:.28}" stroke-width="${app?s*.1:2.5}" stroke-linejoin="round"/>`;
+    if(app)L.nodes.forEach((n,k)=>{if(k%2===0)o+=`<circle cx="${n.i*s}" cy="${n.j*s}" r="${s*.07}" fill="#fff" stroke="${L.color}" stroke-width="${s*.035}"/>`})}
+  o+='</g>';
+  if(app)for(const d of CITY.districts)o+=`<text x="${d.x*W}" y="${d.y*H}" text-anchor="middle" font-size="${s*.2}" font-weight="600" fill="#15171C" fill-opacity=".5" letter-spacing=".04em">${d.n.toUpperCase()}</text>`;
+  return o+'</svg>';
+}
+function buildLines(){
+  lines=LINES.map(L=>{const cs=L.c.map(([i,j])=>({i:P.i+i,j:P.j+j}));let nodes=[cs[0]];for(let k=0;k<cs.length;k++)nodes=nodes.concat(walk(cs[k],cs[(k+1)%cs.length]));nodes.pop();const kP=nodes.findIndex(n=>n.i===P.i&&n.j===P.j);return{...L,nodes,len:nodes.length,kP}});
+  buses=[];lines.forEach((L,li)=>{for(let b=0;b<3;b++)buses.push({li,d:(L.len*(b/3+Math.random()*.15))%L.len,h:0,hold:false})});
+}
+const posOf=b=>{const L=lines[b.li],f=Math.floor(b.d)%L.len,n=(f+1)%L.len,t=b.d-Math.floor(b.d),A=city.toW(L.nodes[f].i,L.nodes[f].j),B=city.toW(L.nodes[n].i,L.nodes[n].j);return{x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t,A,B}};
+const ahead=(L,from,k)=>((k-from)%L.len+L.len)%L.len;
+const serving=()=>lines.filter(L=>L.kP>=0);
+function etaFor(L){let m=Infinity;buses.forEach(b=>{if(lines[b.li]===L)m=Math.min(m,ahead(L,b.d,L.kP))});return Math.max(1,Math.ceil(m*PER_BLOCK))}
+function plan(L){ // best stop on line L for the destination
+  let best=null;L.nodes.forEach((n,k)=>{if(k%2)return;const w=Math.abs(n.i-dest.i)+Math.abs(n.j-dest.j),r=ahead(L,L.kP,k);if(!r)return;const sc=r*PER_BLOCK+w*1.2;if(!best||sc<best.sc)best={k,w,r,sc}});return best}
+
+/* ---------- DOM for the stage ---------- */
+let els={};
+function render(){
+  const W=stage.clientWidth,H=stage.clientHeight,s=W>=1800?58:W>=1024?46:38;
+  city=makeCity(W,H,s);
+  stage.innerHTML=`<div class="reveal"><div class="plan">${'<svg></svg>'}${CITY.districts.map(d=>`<span class="district" data-n="${d.n}" style="left:${d.x*100}%;top:${d.y*100}%">${d.n}</span>`).join('')}<svg class="overlay"><path id="pPrev" fill="none" stroke="#15171C" stroke-opacity=".7" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><path id="pRoute" fill="none" stroke="#B3141C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div id="flagSlot"></div>
+  <div class="mover pagebus" id="pageBus"><svg width="30" height="10"><use href="#bus-icon"/></svg></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="ring"></span><span class="lbl"></span></div>
+  <div class="phone-spot" id="spot"><span class="glow"></span><div class="drop"><div class="phone"><div class="bezel"><div class="screen" id="screen">
+    <div class="lensmap" id="lens"></div>
+    <svg class="overlay"><path id="lPrev" fill="none" stroke="#15171C" stroke-opacity=".55" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><path id="lRoute" fill="none" stroke="#B3141C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="lBuses"></div>
+    <div class="pin" id="pin" style="top:${LENS.pinY*100}%"><span class="sh"></span><div class="body"><span class="chip" id="chip">2 min</span><span class="head"></span><span class="stem"></span></div></div>
+    <span class="screen-top"></span>
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div><span class="island"></span>
+    <div class="app-h"><div class="app-brand"><b><img src="img/lmt-go-icon.png" alt="" width="20" height="20">LMT GO</b></div>
+      <div class="search"><div class="row"><svg><use href="#pinI"/></svg><span><small>Your stop</small><strong id="here">—</strong></span></div><div class="row"><svg><use href="#flagi"/></svg><span><small>Going to</small><strong id="there" class="muted" style="font-weight:500">Tap the map to choose</strong></span></div></div></div>
+    <div class="sheet" id="sheet"></div>
+  </div></div></div><p class="sample">Sample lines and fares</p></div></div>`;
+  els={plan:stage.querySelector('.plan'),lens:$('#lens'),lb:$('#lBuses'),spot:$('#spot'),screen:$('#screen'),pageBus:$('#pageBus'),cursor:$('#cursor'),chip:$('#chip'),pin:$('#pin'),here:$('#here'),there:$('#there'),sheet:$('#sheet'),pPrev:$('#pPrev'),pRoute:$('#pRoute'),lPrev:$('#lPrev'),lRoute:$('#lRoute')};
+  measure();
+  P=city.near(box.l+box.w/2,box.t+box.h*LENS.pinY);
+  buildLines();
+  els.plan.firstElementChild.outerHTML=planSVG(city,false);
+  els.lens.innerHTML=planSVG(city,true);
+  els.lb.innerHTML=buses.map(()=>`<div class="mover"><svg width="34" height="11.5"><use href="#bus-icon"/></svg></div>`).join('');
+  els.busEls=[...els.lb.children];
+  st='idle';dest=null;assigned=-1;ride=0;
+  els.here.textContent=city.dist(box.l+box.w/2,box.t+box.h*LENS.pinY)+' stop';
+  sheet();
+}
+function measure(){const sp=$('#spot'),sc=$('#screen');if(!sp||!sc)return;box.w=sc.offsetWidth;box.h=sc.offsetHeight;
+  const r=sc.getBoundingClientRect(),s=stage.getBoundingClientRect();box.l=r.left-s.left;box.t=r.top-s.top}
+
+/* ---------- the phone's sheet ---------- */
+const qr=(seed,n=21)=>{let x=seed*9301+49297,r='';const f=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="#15171C"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#15171C"/>`;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){x=(x*9301+49297)%233280;if((i<8&&j<8)||(i>n-9&&j<8)||(i<8&&j>n-9))continue;if(x/233280>.52)r+=`<rect x="${i}" y="${j}" width="1" height="1" fill="#15171C"/>`}
+  return r+f(0,0)+f(n-7,0)+f(0,n-7)};
+function chosen(){const S=serving();return S[Math.min(ride,S.length-1)]}
+function sheet(){
+  const S=serving(),L=chosen();let h='';
+  if(st==='idle'||st==='issuing'){
+    const p=dest?plan(L):null;
+    h=`<div class="sh-head"><p>${dest?'To '+esc(destName()):'Next buses here'}</p><span>${p?Math.ceil(p.r*PER_BLOCK)+' min ride':S.length+' lines'}</span></div>
+    <div class="lines" role="radiogroup" aria-label="Line">${S.map((l,i)=>`<button role="radio" aria-checked="${i===ride}" data-i="${i}" ${st==='issuing'?'disabled':''}><span class="code" style="background:${l.color}">${l.id}</span><span class="nm">${esc(l.name)}${dest&&plan(l)?`<small>LKR ${FARE(plan(l).r/2)} · ${Math.ceil(plan(l).r*PER_BLOCK)} min</small>`:''}</span><span class="eta" data-eta="${i}">${etaFor(l)} min</span></button>`).join('')}</div>
+    <div class="payrow"><span class="card-mini"></span><span style="flex:1">Pay with debit card</span></div>
+    <button class="hold" id="hold" ${!dest||st==='issuing'?'disabled':''} aria-label="${dest?'Buy QR ticket. Press and hold, or press Enter':'Tap the map to pick a destination first'}"><span class="fill"></span><span>${st==='issuing'?'Issuing your ticket…':dest?'Hold to buy QR ticket · LKR '+FARE(p?p.r/2:2):'Tap the map to choose a stop'}</span></button>`;
+  }else if(st==='waiting'||st==='boarding'){
+    h=`<div class="ticket"><svg class="qr" viewBox="0 0 21 21">${qr(7)}</svg><div><small>${L.id} · ${esc(L.name)}</small><b id="tMain">${st==='boarding'?'Your bus is here':'Arriving in '+mins()+' min'}</b><small>Scan at the front door · LKR ${FARE(plan(L).r/2)}</small></div></div>
+    <div class="bar"><i></i><span><em id="prog"></em></span><svg class="f"><use href="#pinI"/></svg></div>
+    <div class="acts"><span><svg><use href="#pinI"/></svg>Stop alert</span><span><svg><use href="#flagi"/></svg>Share trip</span><span style="color:#B3141C"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Safety</span></div>`;
+  }else if(st==='riding'){
+    h=`<div class="sh-head"><p>On board · ${L.id}</p><span>Ticket scanned</span></div><b style="font-size:17px;letter-spacing:-.02em;margin-top:6px" id="tMain">${mins()} min to ${esc(destName())}</b>
+    <div class="bar"><i></i><span><em id="prog"></em></span><svg class="f"><use href="#flagi"/></svg></div>
+    <div class="payrow" style="justify-content:space-between"><span>${esc(els.here.textContent)}</span><span>${esc(destName())}</span></div>
+    <div class="acts"><span>Wi-Fi on</span><span>USB at seat</span><span>Next stop audio</span></div>`;
+  }else{
+    h=`<div class="sheet-in done"><span class="tick"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><b style="margin-top:8px;font-size:16px">Welcome to ${esc(destName())}</b><small class="muted">${plan(L).w?`About ${Math.max(1,Math.round(plan(L).w*1.2))} min walk from the stop`:'You’re right at the stop'} · thanks for riding</small></div>`;
+  }
+  els.sheet.innerHTML=`<span class="grab"></span>${h.startsWith('<div class="sheet-in')?h:`<div class="sheet-in">${h}</div>`}`;
+  els.sheet.querySelectorAll('.lines button').forEach(b=>b.onclick=()=>{ride=+b.dataset.i;sheet()});
+  const hold=$('#hold');if(hold)bindHold(hold);
+  els.pin.style.display=st==='riding'||st==='arrived'?'none':'';
+}
+const destName=()=>{if(!dest)return'';const p=city.toW(dest.i,dest.j);return city.dist(p.x,p.y)};
+function mins(){if(assigned<0)return 1;const b=buses[assigned],L=lines[b.li];return Math.max(1,Math.ceil(ahead(L,b.d,target)*PER_BLOCK))}
+function bindHold(btn){
+  const fill=btn.querySelector('.fill');let raf=0,t0=0,v=0;
+  const run=now=>{v=Math.min(1,(now-t0)/700);fill.style.transform=`scaleX(${v})`;if(v<1)raf=requestAnimationFrame(run);else book()};
+  btn.onpointerdown=e=>{if(btn.disabled||e.button)return;t0=performance.now()-v*700;cancelAnimationFrame(raf);raf=requestAnimationFrame(run)};
+  const stop=()=>{if(v>=1)return;cancelAnimationFrame(raf);v=0;fill.style.transition='transform .25s';fill.style.transform='scaleX(0)';setTimeout(()=>fill.style.transition='',260)};
+  btn.onpointerup=btn.onpointerleave=btn.onpointercancel=stop;
+  btn.onkeydown=e=>{if(btn.disabled||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();book()};
+}
+function book(){
+  if(st!=='idle'||!dest)return;st='issuing';sheet();
+  const L=chosen(),li=lines.indexOf(L);
+  setTimeout(()=>{if(lines[li]!==L)return;let best=-1,bd=1e9;buses.forEach((b,i)=>{if(b.li!==li)return;const a=ahead(L,b.d,L.kP);if(a>.4&&a<bd){bd=a;best=i}});
+    assigned=best;target=L.kP;total=Math.max(bd,.01);st='waiting';els.pageBus.classList.add('on');if(RM)buses[best].d=target;sheet()},1100);
+}
+function arrive(){
+  const b=buses[assigned],L=lines[b.li];b.hold=true;
+  if(st==='waiting'){st='boarding';sheet();setTimeout(()=>{if(st!=='boarding'||!dest||buses[assigned]!==b)return;const p=plan(L);target=p.k;total=ahead(L,b.d,target);st='riding';b.hold=false;if(RM)b.d=target;sheet()},1600)}
+  else if(st==='riding'){st='arrived';sheet();setTimeout(()=>{if(st!=='arrived'||buses[assigned]!==b)return;b.hold=false;assigned=-1;dest=null;st='idle';ride=0;els.pageBus.classList.remove('on');$('#flagSlot').innerHTML='';els.there.textContent='Tap the map to choose';els.there.className='muted';sheet()},3500)}
+}
+
+/* ---------- loop ---------- */
+const path=pts=>pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+let last=performance.now(),lastKey='',onScreen=true;
+function loop(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(city&&box.w){
+    buses.forEach((b,i)=>{if(b.hold)return;const L=lines[b.li];let mv=(i===assigned?1.5:.8)*dt*(RM?0:1);
+      if(i===assigned&&(st==='waiting'||st==='riding')){const r=ahead(L,b.d,target);if(mv>=r||RM){b.d=target;arrive();return}}
+      b.d=(b.d+mv)%L.len;const p=posOf(b),tg=Math.atan2(p.B.y-p.A.y,p.B.x-p.A.x),turn=Math.atan2(Math.sin(tg-b.h),Math.cos(tg-b.h));b.h+=turn*Math.min(1,dt*10)});
+    const pin={x:box.w/2,y:box.h*LENS.pinY},fx=box.l+pin.x,fy=box.t+pin.y,Z=LENS.zoom;
+    const scr=p=>({x:(p.x-fx)*Z+pin.x,y:(p.y-fy)*Z+pin.y});
+    els.lens.style.transform=`translate(${pin.x-fx*Z}px,${pin.y-fy*Z}px) scale(${Z})`;
+    buses.forEach((b,i)=>{const p=scr(posOf(b));els.busEls[i].style.transform=`translate(${p.x}px,${p.y}px) rotate(${b.h}rad)`});
+    let route=[];
+    if(assigned>=0){const b=buses[assigned],L=lines[b.li],p=posOf(b);els.pageBus.style.transform=`translate(${p.x}px,${p.y}px) rotate(${b.h}rad)`;
+      if(st==='waiting'||st==='riding'){route=[p];const r=Math.ceil(ahead(L,b.d,target));for(let k=1;k<=r;k++){const n=L.nodes[(Math.floor(b.d)+k)%L.len];route.push(city.toW(n.i,n.j))}}
+      const pr=$('#prog');if(pr){const left=st==='boarding'?0:ahead(L,b.d,target);pr.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%'}
+      const tm=$('#tMain');if(tm&&st==='waiting')tm.textContent='Arriving in '+mins()+' min';if(tm&&st==='riding')tm.textContent=mins()+' min to '+destName()}
+    els.pRoute.setAttribute('d',route.length>1?path(route):'');els.lRoute.setAttribute('d',route.length>1?path(route.map(scr)):'');
+    let prev=[];if(dest&&(st==='idle'||st==='issuing')){const L=chosen(),p=plan(L);if(p){for(let k=0;k<=p.r;k++){const n=L.nodes[(L.kP+k)%L.len];prev.push(city.toW(n.i,n.j))}prev.push(city.toW(dest.i,dest.j))}}
+    els.pPrev.setAttribute('d',prev.length>1?path(prev):'');els.lPrev.setAttribute('d',prev.length>1?path(prev.map(scr)):'');
+    const S=serving(),key=S.map(etaFor).join(',');
+    if(key!==lastKey){lastKey=key;S.forEach((l,i)=>{const e=els.sheet.querySelector(`[data-eta="${i}"]`);if(e)e.textContent=etaFor(l)+' min'});}
+    els.chip.textContent=st==='boarding'?'Here':st==='waiting'?mins()+' min':etaFor(chosen())+' min';
+    const here=city.dist(fx,fy);stage.querySelectorAll('.district').forEach(d=>{d.classList.toggle('on',d.dataset.n===here);d.classList.toggle('hov',d.dataset.n===hov&&d.dataset.n!==here)});
+  }
+  frame=requestAnimationFrame(loop);
+}
+const sync=()=>{const go=onScreen&&!document.hidden;if(go&&!frame){last=performance.now();frame=requestAnimationFrame(loop)}else if(!go&&frame){cancelAnimationFrame(frame);frame=0}};
+new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;sync()}).observe(hero);
+document.addEventListener('visibilitychange',sync);
+
+/* ---------- tapping the paper city ---------- */
+const onPhone=t=>t instanceof Element&&!!t.closest('.phone-spot');
+const onCopy=(x,y)=>{const r=copy.getBoundingClientRect(),m=32;return x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m};
+stage.addEventListener('click',e=>{if(!city||onPhone(e.target)||st!=='idle'||onCopy(e.clientX,e.clientY))return;const r=stage.getBoundingClientRect();dest=city.near(e.clientX-r.left,e.clientY-r.top);if(dest.i===P.i&&dest.j===P.j){dest=null;return}
+  const p=city.toW(dest.i,dest.j),L=chosen(),pl=plan(L);
+  $('#flagSlot').innerHTML=`<div class="flag" style="left:${p.x}px;top:${p.y}px"><b><i><svg width="12" height="12"><use href="#flagi"/></svg></i>${esc(destName())}<em>${pl?'LKR '+FARE(pl.r/2)+' · '+Math.ceil(pl.r*PER_BLOCK)+' min':''}</em></b></div>`;
+  els.there.textContent=destName();els.there.className='';sheet()});
+stage.addEventListener('pointermove',e=>{if(!city)return;const free=e.pointerType==='mouse'&&!onPhone(e.target)&&st==='idle'&&!onCopy(e.clientX,e.clientY),r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  els.cursor.style.transform=`translate(${x}px,${y}px)`;els.cursor.style.opacity=free?1:0;stage.style.cursor=free?'crosshair':'';hov=free?city.dist(x,y):null;if(free)els.cursor.querySelector('.lbl').textContent='Go to '+hov});
+stage.addEventListener('pointerleave',()=>{els.cursor.style.opacity=0;hov=null});
+
+/* ---------- layout ---------- */
+const copyBottom=()=>{hero.style.setProperty('--copy-bottom',Math.round(copy.getBoundingClientRect().bottom-hero.getBoundingClientRect().top)+'px')};
+let size={w:0,h:0};
+new ResizeObserver(()=>{copyBottom();const w=stage.clientWidth,h=stage.clientHeight;if(w===size.w&&Math.abs(h-size.h)<140&&st!=='idle'){measure();return}size={w,h};render()}).observe(stage);
+new ResizeObserver(copyBottom).observe(copy);
+addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(()=>{copyBottom();measure()});
+const nav=$('#nav');new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',nav.offsetHeight+'px')).observe(nav);
+addEventListener('scroll',()=>nav.dataset.scrolled=scrollY>12,{passive:true});
+const mb=$('#menuBtn'),menu=$('#menu');
+mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))mb.click()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+
+/* ---------- entrance, splash, phrases, ticker ---------- */
+document.body.classList.add('go');
+const sp=$('#splash');
+if(RM||SMALL)sp.remove();else setTimeout(async()=>{
+  // Wait for the phone to finish dropping in, then close the splash onto the phone's screen. The screen is
+  // re-measured every frame, so the red closes exactly on it even if the layout shifts while it runs.
+  const drop=document.querySelector('.drop');if(drop)await Promise.all(drop.getAnimations().map(a=>a.finished)).catch(()=>{});
+  const scr=()=>document.querySelector('#screen');
+  if(!scr()){sp.remove();return}
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,D=900,F=450;
+  const r0=scr().getBoundingClientRect();
+  const closing=r0.bottom<=sp.clientHeight+20;
+  if(closing)sp.firstElementChild.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.42)',opacity:0}],{duration:630,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  const t0=performance.now();
+  await new Promise(done=>{const step=now=>{const k=(now-t0)/D;
+    if(closing){const e=ease(Math.min(1,k)),el=scr(),r=el.getBoundingClientRect(),W=sp.clientWidth,H=sp.clientHeight,rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||r.width*.13;
+      sp.style.clipPath=`inset(${(r.top*e).toFixed(2)}px ${((W-r.right)*e).toFixed(2)}px ${((H-r.bottom)*e).toFixed(2)}px ${(r.left*e).toFixed(2)}px round ${(rad*e).toFixed(2)}px)`}
+    if(k>=1)sp.style.opacity=Math.max(0,1-(now-t0-D)/F);
+    if(now-t0<D+F)requestAnimationFrame(step);else done()};requestAnimationFrame(step)});
+  sp.remove();hero.classList.add('settled')},1700);
+const PH=['every 5–10 min.','fully air-con.','step-free.','tap and go.'];let pi=0;const ph=$('#phrase');
+const shown=f=>{let t;const tick=()=>{if(!document.hidden)f();t=setTimeout(tick,f.every)};return tick};
+if(!RM){setTimeout(function nx(){ph.classList.add('out');setTimeout(()=>{pi=(pi+1)%PH.length;ph.classList.remove('out');ph.innerHTML=PH[pi].split(' ').map((w,i)=>`<i style="animation-delay:${i*.07}s">${w}</i>`).join('')},300);setTimeout(nx,3200)},(START+1.4+3.2)*1000);
+  const T=['Colombo','Kandy','Galle'],cur=$('#roll .cur');let ti=0;
+  setInterval(()=>{if(document.hidden)return;cur.style.transform='translateY(-100%)';cur.style.opacity=0;setTimeout(()=>{ti=(ti+1)%3;cur.textContent=T[ti];cur.style.transition='none';cur.style.transform='translateY(100%)';void cur.offsetWidth;cur.style.transition='';cur.style.transform='';cur.style.opacity=1},450)},3200)}
+
+/* ---------- QR on the pay card ---------- */
+
+/* ---------- card deal: the six commitments land on the grid as you scroll ---------- */
+{
+const sec=$('#promise'),pane=$('#dealPane'),stageEl=pane.querySelector('.deal-stage'),light=pane.querySelector('.deal-light');
+const SEG=16,HALF=SEG/2,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t);
+const CFG={columns:3,aspect:.62,length:3.6,curl:100,headroom:.16,footroom:.12};
+const items=[...$('#pillarsTpl').content.querySelectorAll('.pillar')].map(it=>({icon:it.querySelector('svg').outerHTML,title:it.querySelector('b').textContent,line:it.querySelector('span').textContent}));
+$('#dealList').innerHTML=items.map(c=>`<li>${esc(c.title)}: ${esc(c.line)}</li>`).join('');
+const content=c=>`<div class="dc"><div class="dc-in">${c.icon}<div><b>${esc(c.title)}</b><span>${esc(c.line)}</span></div></div></div>`;
+const faceOf=c=>`<div class="dface">${content(c)}</div><div class="dface dfill">${content(c)}</div><span class="dsh"></span><span class="dedge r"></span><span class="dedge l"></span>`;
+const pct=v=>`calc(${(v*100).toFixed(3)}% - 1px)`;
+function strip(face,side,k){
+  const a=side>0?.5+k/SEG:.5-(k+1)/SEG,b=1-a-1/SEG,d=document.createElement('div');d.className='dstrip';
+  d.style.width=k===0?`${100/SEG}%`:'100%';
+  if(side>0){d.style.left=k===0?'50%':'100%';d.style.transformOrigin='0 50%'}else{d.style.right=k===0?'50%':'100%';d.style.transformOrigin='100% 50%'}
+  d.style.transform=side>0?`rotateY(calc(var(--r) * ${k===0?.5:1}deg))`:`rotateY(calc(var(--l) * ${k===0?-.5:-1}deg))`;
+  const sl=document.createElement('div');sl.className='dslice';sl.style.left=`${(-a*SEG*100).toFixed(3)}%`;sl.style.width=`${SEG*100}%`;sl.style.clipPath=`inset(0 ${pct(b)} 0 ${pct(a)})`;sl.innerHTML=face;d.appendChild(sl);
+  if(k+1<HALF){const w=document.createElement('div');w.className='dwrap';w.appendChild(strip(face,side,k+1));d.appendChild(w)}
+  return d}
+const els=items.map(c=>{const face=faceOf(c),el=document.createElement('div');el.className='dcard';const st=document.createElement('div');st.className='dstrips';st.append(strip(face,1,0),strip(face,-1,0));const fl=document.createElement('div');fl.className='dflat';fl.innerHTML=face;el.append(st,fl);stageEl.appendChild(el);return el});
+const n=els.length;let raf=0,then=performance.now(),P=-1,W=0,H=0,size={w:0,h:0},grid=[],overflow=0,side=[],box={x:0,y:0,w:0,h:0},running=false,visible=true;
+const glow={x:0,y:0,tx:0,ty:0};
+function layout(){
+  W=pane.clientWidth;H=pane.clientHeight;const{columns,aspect,length,headroom,footroom}=CFG,phone=W<640,cols=phone?1:Math.min(columns,n),rows=Math.ceil(n/cols);
+  const gap=phone?14:Math.min(22,Math.max(12,W*.014)),availW=Math.min(W*.9,1100),availH=H*(1-headroom-footroom);
+  const w=phone?Math.min(availW,520):Math.min((availW-gap*(cols-1))/cols,(availH-gap*(rows-1))/rows/aspect);
+  size={w,h:w*aspect};const totalW=cols*w+(cols-1)*gap,totalH=rows*size.h+(rows-1)*gap;
+  overflow=Math.max(0,totalH-availH);const top=H*headroom+Math.max(0,(availH-totalH)/2)-H/2;
+  side=els.map((_,i)=>cols===1?(i%2?1:-1):i%cols<cols/2?-1:1);
+  grid=els.map((_,i)=>{const r=Math.floor(i/cols),c=i%cols;return{x:-totalW/2+c*(w+gap)+w/2,y:top+r*(size.h+gap)+size.h/2}});
+  box={x:-totalW/2,y:top,w:totalW,h:totalH};
+  els.forEach(el=>{el.style.width=w+'px';el.style.height=size.h+'px';el.style.margin=`${-size.h/2}px 0 0 ${-w/2}px`});
+  pane.style.perspective=Math.max(900,W*1.1)+'px';
+  sec.style.height=`calc(${length} * 100svh + ${Math.round(overflow*1.6)}px)`;
+}
+function frame(now){
+  const dt=Math.min(.05,(now-then)/1000);then=now;const rect=sec.getBoundingClientRect();
+  const target=RM?1:cl(-rect.top/Math.max(1,rect.height-H));
+  P=P<0?target:P+(target-P)*(1-Math.exp(-dt*7));pane.style.setProperty('--p',P.toFixed(4));
+  const START=.04,FLIGHT=n>1?(.8-START)/(1+(n-1)*.32):.76,STEP=FLIGHT*.32;
+  const pt=cl((P-(START+FLIGHT*.8))/(.95-(START+FLIGHT*.8))),pan=overflow*sm(pt);pane.style.setProperty('--pan',pan.toFixed(1));
+  let landed=0;
+  els.forEach((el,i)=>{
+    const g={x:grid[i].x,y:grid[i].y-pan},s=side[i],run=RM?9:(P-START-i*STEP)/FLIGHT,t=cl(run),e=1-(1-t)**1.45,u=1-e;
+    const from={x:g.x+s*W*.2,y:H/2+size.h*.75+H*.08},via={x:g.x+s*W*.03,y:g.y+H*.3};
+    const x=u*u*from.x+2*u*e*via.x+e*e*g.x,y=u*u*from.y+2*u*e*via.y+e*e*g.y,z=Math.sin(Math.PI*t)*140;
+    const v=(1-t)**1.5,rx=28*v,ry=-s*62*v**1.3,rz=-s*58*v**1.2;
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+    el.style.visibility=t<=0?'hidden':'visible';
+    const bend=RM?0:CFG.curl*(1-t)**1.2,inner=bend/HALF,outer=bend*.08/HALF,flat=bend<.25;
+    el.children[0].style.visibility=flat?'hidden':'visible';el.children[1].style.visibility=flat?'visible':'hidden';
+    el.style.setProperty('--r',(s<0?inner:outer).toFixed(3));el.style.setProperty('--l',(s<0?outer:inner).toFixed(3));
+    const face=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180);el.style.setProperty('--sh',(.35*(1-face*face)).toFixed(3));
+    const edge=Math.min(.32,bend/320).toFixed(3);el.style.setProperty('--edge-r',s<0?edge:'0');el.style.setProperty('--edge-l',s<0?'0':edge);
+    el.style.setProperty('--fill',(RM?0:sm(cl(t/.55))*(1-sm(cl((run-.95)/.4)))).toFixed(3));
+    landed+=sm(cl((t-.6)/.4))/n});
+  pane.style.setProperty('--form',landed.toFixed(3));
+  const k=1-Math.exp(-dt*6);glow.x+=(glow.tx-glow.x)*k;glow.y+=(glow.ty-glow.y)*k;
+  light.style.setProperty('--gx',(W/2+glow.x).toFixed(1)+'px');light.style.setProperty('--gy',(H/2+glow.y).toFixed(1)+'px');
+  const moving=Math.abs(target-P)>1e-4||Math.abs(glow.tx-glow.x)+Math.abs(glow.ty-glow.y)>.5;
+  if(visible&&moving)raf=requestAnimationFrame(frame);else running=false;
+}
+const wake=()=>{if(running||!visible)return;running=true;then=performance.now();raf=requestAnimationFrame(frame)};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()},{rootMargin:'100px'}).observe(sec);
+addEventListener('scroll',wake,{passive:true});
+layout();new ResizeObserver(()=>{layout();wake()}).observe(pane);
+const onLeave=()=>{glow.tx=0;glow.ty=box.y+box.h/2;wake()};onLeave();
+pane.addEventListener('pointermove',e=>{const b=pane.getBoundingClientRect();glow.tx=e.clientX-b.left-b.width/2;glow.ty=e.clientY-b.top-b.height/2;wake()});
+pane.addEventListener('pointerleave',onLeave);
+wake();
+}
+/* ---------- photo backdrops fade in once, as their section arrives ---------- */
+// the fade starts only once the photo is fully decoded, so a half-loaded picture never shows
+{const ready=b=>{const im=b.querySelector('img');return im.complete&&im.naturalWidth?(im.decode?im.decode().catch(()=>{}):Promise.resolve()):new Promise(r=>{im.addEventListener('load',()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(r),{once:true});im.addEventListener('error',r,{once:true})})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);ready(e.target).then(()=>requestAnimationFrame(()=>e.target.classList.add('in')))}}),{rootMargin:'0px 0px 25% 0px',threshold:0});
+document.querySelectorAll('[data-bd]').forEach(b=>{if(RM)b.classList.add('in');else io.observe(b)})}
+/* ---------- hero strip: the places as stops on a route line, sliding on an infinite loop (a port of the React
+   InfiniteSlider: the stops are doubled and the line slides one set's width). A bus sits on the line, so the line seems
+   to drive past it, and the stop it reaches lights up. Hover or keyboard focus eases it to a stop. ---------- */
+{
+const box=$('#strip'),track=box.querySelector('ul');
+const set=[...track.children];
+set.forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c)});
+if(!RM&&window.gsap){
+  let tw=null;const bus=box.querySelector('.bus');
+  const build=()=>{const p=tw?tw.progress():0;tw&&tw.kill();gsap.set(track,{x:0});
+    const dist=track.children[set.length].offsetLeft-track.children[0].offsetLeft;
+    const cs=[...track.children].map(li=>[li,li.offsetLeft+li.offsetWidth/2]);let lit=null;
+    const light=()=>{const bx=bus.offsetLeft+8,x=gsap.getProperty(track,'x');let hit=null;
+      for(const [li,c] of cs){if(Math.abs(c+x-bx)<30){hit=li;break}}
+      if(hit!==lit){lit&&lit.classList.remove('here');hit&&hit.classList.add('here');lit=hit}};
+    tw=gsap.fromTo(track,{x:0},{x:-dist,duration:38*dist/1000,ease:'none',repeat:-1,onUpdate:light});tw.progress(p)};
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(build);
+  let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,150)}).observe(box);
+  const ease=v=>tw&&gsap.to(tw,{timeScale:v,duration:.6,ease:'power2.out',overwrite:true});
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ease(0)});
+  box.addEventListener('pointerleave',()=>ease(1));
+  new IntersectionObserver(es=>es.forEach(e=>tw&&(e.isIntersecting?tw.resume():tw.pause()))).observe(box);
+}
+}
+/* ---------- planner ---------- */
+const STOPS=['Fort Railway Station','Pettah Bus Stand','Slave Island','Kollupitiya Junction','Bambalapitiya','Borella Junction','Town Hall','Rajagiriya','Galle Face Green','Liberty Plaza'];
+$('#stops').innerHTML=STOPS.map(s=>`<option value="${s}">`).join('');
+$('#swap').onclick=()=>{const a=$('#from'),b=$('#to');[a.value,b.value]=[b.value,a.value]};
+$('#planForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#from').value.trim(),t=$('#to').value.trim(),err=$('#err');
+  if(!f||!t){err.textContent='Enter both a starting stop and a destination.';(f?$('#to'):$('#from')).focus();return}
+  if(f.toLowerCase()===t.toLowerCase()){err.textContent='Pick two different stops.';return}
+  err.textContent='';const h=[...(f+t)].reduce((a,c)=>a+c.charCodeAt(0),0),opts=[
+    {l:LINES[h%3],via:'Direct',m:12+h%14,dep:2+h%6,stg:3+h%5},
+    {l:LINES[(h+1)%3],via:'Change at '+STOPS[(h+3)%STOPS.length],m:18+h%12,dep:4+h%7,stg:4+h%5}];
+  $('#results').innerHTML=`<p class="muted" style="font-size:14px">${esc(f)} → ${esc(t)}</p>`+opts.map(o=>`<div class="res"><span class="code" style="background:${o.l.color}">${o.l.id}</span><span><b>${esc(o.l.name)}</b><small>${esc(o.via)} · ${o.m} min ride · LKR ${FARE(o.stg)}</small></span><span class="t"><b>${o.dep} min</b><small>next bus</small></span></div>`).join('')});
+}
+</script>
+</body>
+</html>
