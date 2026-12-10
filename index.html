@@ -124,7 +124,8 @@ img{display:block;max-width:100%}
 .title .l{display:block;overflow:hidden;padding:.03em 0 .22em;margin-bottom:-.16em}
 .title .l>span{display:block}
 .title .acc{color:var(--accent);white-space:nowrap;min-height:1em}
-.phrase{display:inline-flex;gap:0 .26em}
+.phrase{display:inline-flex;gap:0 .16em} /* the same width as a word space on the first line */
+.phrase .dash{margin:0 .05em}
 .phrase i{font-style:normal;display:inline-block;animation:wordIn .55s var(--ease) both}
 .phrase.out i{animation:wordOut .3s cubic-bezier(.4,0,1,1) both}
 @keyframes wordIn{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}}
@@ -530,7 +531,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
         <h1 class="title" id="h1">
           <span class="l"><span style="--d:.08s">Sri Lanka’s Metro Bus,</span></span>
           <span class="sr">every 5–10 minutes at peak.</span>
-          <span class="l acc" aria-hidden="true"><span style="--d:.2s"><span class="phrase" id="phrase"><i>every</i><i>5–10</i><i>min.</i></span></span></span>
+          <span class="l acc" aria-hidden="true"><span style="--d:.2s"><span class="phrase" id="phrase"><i>every</i><i>5<span class="dash">–</span>10</i><i>min.</i></span></span></span>
         </h1>
         <p class="lede" data-rise style="--d:.3s">Air-conditioned, low-floor buses on city routes across Sri Lanka, from Colombo to Kandy and Galle. See the next bus at your stop live, tap the map to pick where you’re going, then hold to buy a QR ticket.</p>
         <div class="btns" data-rise style="--d:.42s">
@@ -941,7 +942,7 @@ if(RM||SMALL)sp.remove();else setTimeout(async()=>{
   sp.remove();hero.classList.add('settled')},1700);
 const PH=['every 5–10 min.','fully air-con.','step-free.','tap and go.'];let pi=0;const ph=$('#phrase');
 const shown=f=>{let t;const tick=()=>{if(!document.hidden)f();t=setTimeout(tick,f.every)};return tick};
-if(!RM){setTimeout(function nx(){ph.classList.add('out');setTimeout(()=>{pi=(pi+1)%PH.length;ph.classList.remove('out');ph.innerHTML=PH[pi].split(' ').map((w,i)=>`<i style="animation-delay:${i*.07}s">${w}</i>`).join('')},300);setTimeout(nx,3200)},(START+1.4+3.2)*1000);
+if(!RM){setTimeout(function nx(){ph.classList.add('out');setTimeout(()=>{pi=(pi+1)%PH.length;ph.classList.remove('out');ph.innerHTML=PH[pi].split(' ').map((w,i)=>`<i style="animation-delay:${i*.07}s">${w.replace(/(–)/g,'<span class="dash">$1</span>')}</i>`).join('')},300);setTimeout(nx,3200)},(START+1.4+3.2)*1000);
   const T=['Colombo','Kandy','Galle'],cur=$('#roll .cur');let ti=0;
   setInterval(()=>{if(document.hidden)return;cur.style.transform='translateY(-100%)';cur.style.opacity=0;setTimeout(()=>{ti=(ti+1)%3;cur.textContent=T[ti];cur.style.transition='none';cur.style.transform='translateY(100%)';void cur.offsetWidth;cur.style.transition='';cur.style.transform='';cur.style.opacity=1},450)},3200)}
 
