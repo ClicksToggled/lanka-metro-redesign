@@ -1,4 +1,6 @@
-# Lanka Metro Redesign
+<p align="center"><img src="img/lmt-go-icon-clean.png" width="96" height="96" alt="LMT GO icon"></p>
+
+<h1 align="center">Lanka Metro Redesign</h1>
 
 **A concept redesign of the website for Sri Lanka's Metro Bus.**
 
@@ -58,6 +60,9 @@ Sinhala and Tamil versions, and testing the design with riders.
 - **LMT GO in the phone:** the hero's phone shows the app on a Colombo street map, with your stop and the next buses due.
 - **Smooth scrolling:** the whole page glides with momentum (Lenis), and the menu links glide to each section.
 - **Photo backdrops** fade in only once they have loaded, so nothing flashes or jumps while you scroll.
+- **Fits any screen:** checked on 18 sizes, from a 320px phone to a 4K TV. Phones turned sideways get a compact
+  first screen with the phone beside the text, and large monitors and TVs scale the whole design up instead of
+  leaving it small in the middle.
 - **Accessible by default:** keyboard focus rings, a skip link, labelled controls, and everything holds
   still for visitors who turn on reduced motion.
 
