@@ -6,6 +6,12 @@
 
 ### 🔗 [View the live site](https://clickstoggled.github.io/lanka-metro-redesign/)
 
+### 🎬 Before vs after
+
+[![The redesign's loading animation and first screen. Click to watch the full 54-second before-and-after video](docs/video/preview.gif)](https://clickstoggled.github.io/lanka-metro-redesign/docs/video/before-vs-after.mp4)
+
+**[▶ Watch the 54-second video](https://clickstoggled.github.io/lanka-metro-redesign/docs/video/before-vs-after.mp4)**: the current lankametro.lk, then every feature of the redesign.
+
 ![The first screen: the headline, Plan a journey, the route line of stops and the LMT GO app on a live map](docs/screenshots/hero.png)
 
 > **Unofficial concept.** This is a personal design project. It is not affiliated with or endorsed by

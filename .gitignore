@@ -3,3 +3,4 @@
 skills-lock.json
 img/metro-bus-interior-original.webp
 *.mp4
+!docs/video/*.mp4
